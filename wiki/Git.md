@@ -1,3 +1,4 @@
+test
 # Git 명령어
 ## 초기화
 * git init :  로컬 git repository 생성(초기화)
