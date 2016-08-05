@@ -25,6 +25,9 @@
 ## gitignore 
 * git rm -r --cached .idea : .idea 폴더를 git에서 관리에서 제외 및 캐쉬 삭제
 
+## 참조링크
+* [Git 작업취소 명령어](http://ecogeo.tistory.com/276)
+
 ***
 
 # Fork한 Repository Sync 하기
