@@ -1,7 +1,7 @@
 #Inside JavaScript
 1. 자바스크립트 기본 개요
 2. 자바스크립트 개발 환경
-3. [자바스크립트 데이터 타입과 연산자](chapter03.md)
+3. [자바스크립트 데이터 타입과 연산자](https://github.com/WWTKT/Javascript/wiki/Chapter_03)
 4. 함수와 프로토타입 체이닝
 5. 실행 컨텍스트와 클로저
 6. 객체지향 프로그래밍
