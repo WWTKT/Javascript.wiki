@@ -1,17 +1,8 @@
-Welcome to the Javascript wiki!
-
-First Header | Second Header
------------- | -------------
-Content from cell 1 | Content from cell 2
-Content in the first column | Content in the second column
-
-![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
-
-[GitHub](http://github.com)
-
-As Kanye West said:
-
-> We're living the future so
-> the present is our past.
-
-[GitHub Wiki 설명](https://guides.github.com/features/mastering-markdown/#GitHub-flavored-markdown)
+#Inside JavaScript
+1. 자바스크립트 기본 개요
+2. 자바스크립트 개발 환경
+3. [자바스크립트 데이터 타입과 연산자](chapter03.md)
+4. 함수와 프로토타입 체이닝
+5. 실행 컨텍스트와 클로저
+6. 객체지향 프로그래밍
+7. 함수형 프로그래밍
