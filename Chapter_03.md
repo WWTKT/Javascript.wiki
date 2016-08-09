@@ -3,7 +3,7 @@ Tony@kakao**bank**
 
 ---
 
-# 3.5.1 배열 리터럴
+### 3.5.1 배열 리터럴
 - `[]`대괄호 사용
 - 각 요소의 값만을 포함
 - 배열 내 위치 인덱스 값을 넣어서 접근 (0부터 시작)
@@ -18,7 +18,7 @@ console.log(colorArr[4]);
 
 ---
 
-# 3.5.2 배열의 요소 생성
+### 3.5.2 배열의 요소 생성
 
 ```javascript
 var emptyArr = [];
@@ -42,7 +42,7 @@ for( arr in emptyArr) {
 
 ---
 
-# 3.5.3 배열의 length 프로퍼티
+### 3.5.3 배열의 length 프로퍼티
 - 배열 내에 가장 큰 인덱스에 1을 더한 값
 - 실제 메모리는 length 크기처럼 할당되지는 않음
 
@@ -62,7 +62,7 @@ console.log(arr[2]);
 
 ---
 
-# 3.5.3.1 배열 표준 메서드와 length 프로퍼티
+#### 3.5.3.1 배열 표준 메서드와 length 프로퍼티
 - `push()`: 배열의 현재 length 값의 위치에 새로운 원소값을 추가
 ```
 var arr = ['zero', 'one', 'two'];
@@ -74,3 +74,168 @@ arr.length = 5;
 arr.push('four');
 console.log(arr);
 ```
+
+---
+
+### 3.5.4 배열과 객체 1/2
+- 배열과 객체의 생성
+
+```
+var colorsArray = ['orange', 'yellow', 'green'];
+console.log(colorsArray[0]);
+console.log(colorsArray[1]);
+console.log(colorsArray[2]);
+
+var colorsObj = {
+    '0':'orange',
+    '1':'yellow',
+    '2':'green'
+};
+```
+
+---
+
+### 3.5.4 배열과 객체 2/2
+- `typeof` 연산자 비교
+- `length` 프로퍼티 존재 여부
+- 배열 표준 메서드 호출 여부
+```
+console.log(colorsObj[0]);
+console.log(colorsObj[1]);
+console.log(colorsObj[2]);
+
+console.log(typeof colorsArray);
+console.log(typeof colorsObj);
+
+console.log(colorsArray.length);
+console.log(colorsObj.length);
+
+colorsArray.push('red');
+colorsObj.push('red');
+```
+
+---
+
+### 3.5.4 배열과 객체 > 프로토타입
+- 객체와 배열의 프로토타입 비교
+
+```
+var emptyArray = [];
+var emptyObj = {};
+
+console.dir(emptyArray.__proto__);
+console.dir(emptyObj.__proto__);
+```
+_크롬에서만 확인 가능_
+
+---
+
+### 3.5.5 배열의 프로퍼티 동적 생성
+- 배열도 자바스크립트 객체, 따라서 동적으로 프로퍼티 추가 가능
+- 배열의 `length`프로퍼티는 가장 큰 인덱스가 변했을 경우에만 변경됨
+
+```
+var arr = ['zero', 'one', 'two'];
+console.log(arr.length);
+arr.color = 'blue';
+
+arr['name'] = 'number_array';
+console.log(arr.length);
+
+arr[3] = 'red';
+console.log(arr.length);
+
+console.dir(arr);
+```
+
+---
+
+### 3.5.6 배열의 프로퍼티 열거
+이전 페이지에서 연결
+
+```
+for(var prop in arr) {
+    console.log(prop, arr[prop]);
+}
+
+for(var i = 0 ; i < arr.length ; i++ ) {
+    console.log(i, arr[i]);
+}
+```
+
+---
+
+### 3.5.7 배열 요소 삭제
+- `delete`연산자
+
+```
+var arr = ['zero', 'one', 'two', 'three'];
+delete arr[2];
+
+console.log(arr);
+console.log(arr.length);
+
+for(var prop in arr) {
+    console.log(prop, arr[prop]);
+}
+```
+- `splice()`메서드
+```
+var arr = ['zero', 'one', 'two', 'three'];
+
+arr.splice(2, 1);
+
+console.log(arr);
+console.log(arr.length);
+```
+
+---
+
+### 3.5.8 Array() 생성자 함수
+- 호출할 때 인자가 1개&숫자일 경우: 인자를 length로 갖는 빈배열 생성
+- 그외의 경우: 호출된 인자를 요소로 갖는 배열 생성
+
+```
+
+```
+
+---
+
+### 3.5.9 유사 배열 객체
+- 유사 배열 객체: `length`프로퍼티를 가진 객체
+- `apply()`메서드를 사용하면 표준 배열 메서드 활용 가능
+
+```
+
+```
+
+---
+
+## 3.6 기본 타입과 표준 메서드
+- 기본값은 메서드 처리 순간에 객체로 변환된 다음 표준메서드 호출
+- 메서드 호출이 끝나면 다시 기본값으로 복귀
+
+```
+
+```
+
+---
+
+## 3.7 연산자
+### 3.7.1 + 연산자
+- 더하기 연산
+- 문자열 연결 연산
+
+```
+
+```
+
+---
+
+### 3.7.2 typeof 연산자
+- 피연산자의 타입을 문자열 형태로 리턴
+
+기본타입 | 숫자 | 'number'
+-----------------------------
+기본타입 | 문자열 | 'string'
+-----------------------------
