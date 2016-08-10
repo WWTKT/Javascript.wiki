@@ -11,9 +11,9 @@ Tony@kakao**bank**
 ```javascript
 var colorArr = ['orange', 'yellow', 'blue', 'green', 'red'];
 
-console.log(colorArr[0]);
-console.log(colorArr[1]);
-console.log(colorArr[4]);
+console.log(colorArr[0]);   // orange
+console.log(colorArr[1]);   // yellow
+console.log(colorArr[4]);   // red
 ```
 
 ---
@@ -22,7 +22,7 @@ console.log(colorArr[4]);
 
 ```javascript
 var emptyArr = [];
-console.log(emptyArr[0]);
+console.log(emptyArr[0]);   // undefined
 
 
 emptyArr[0] = 100;
@@ -30,13 +30,14 @@ emptyArr[1] = undefined;
 emptyArr[3] = 'eight';
 emptyArr[7] = true;
 
-console.log(emptyArr);
-console.log(emptyArr.length);
+console.log(emptyArr);      // Array[8]
+console.log(emptyArr.length);   // 8
 
 
 var arr;
 for( arr in emptyArr) {
     console.log(emptyArr[arr]);
+    // 100 -> undefined -> eight -> true
 }
 ```
 
