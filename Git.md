@@ -27,6 +27,7 @@
 
 ## 참조링크
 * [Git 작업취소 명령어](http://ecogeo.tistory.com/276)
+* [Git Commit / Push 유저 변경](http://minsone.github.io/git/why-are-my-commits-linked-to-the-wrong-user)
 
 ***
 
