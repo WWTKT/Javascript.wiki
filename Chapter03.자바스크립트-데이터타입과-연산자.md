@@ -18,7 +18,7 @@ var divied = 5 / 2;
 console.log ( divied );               // 2.5
 console.log ( Math.floor(divied) );   // 2
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
 ### 3.1.2 String
 1. `'` 와 `''` 모두 사용 가능
 2. 한번 정의된 문자열은 변하지 않음 : 길이가 1인 문자열만 해당
