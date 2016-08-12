@@ -1,14 +1,14 @@
 
 #  3 자바스크립트 데이터 타입과 연산자
-Tony@kakao**bank**
-Kenny@kakao**bank**
+Tony@kakao**bank**  
+Kenny@kakao**bank**  
 
 ## 3.1 자바스크립트 기본 타입
 - 기본타입 : Number, String, Boolean, Null, Undefined
 
 ### 3.1.1 숫자
-1) 모든 숫자를 `64비트 부동소수점` 형태로 저장
-2) 정수와 소수를 나누지 않으므로, 나눗셈연산시 주의필요
+1. 모든 숫자를 `64비트 부동소수점` 형태로 저장
+2. 정수와 소수를 나누지 않으므로, 나눗셈연산시 주의필요
 ````javascript
 var intNum      = 10;
 var floatNum    = 0.1;
@@ -105,11 +105,145 @@ console.log ( foo2 );         // Object
 // 3번 : Chapter4 에서 다룸
 ````
 
-## 3.3 참조 타입의 특성
+### 3.2.2 객체의 프로퍼티
+- 접근 표기법 : `대괄호` / `.`
+- 읽기, 갱신, 동적생성 가능
+````javascript
+/* 객체 리터럴 생성 */
+console.log ( "__KENNY__ 객채 리터럴 생성");
+var foo1 = {
+      name  : 'kenny'
+    , major : 'electronic engineering'
+}
 
+/* 프로퍼티 읽기 */
+console.log ( "__KENNY__ 프로퍼티 읽기");
+console.log ( foo1.name );      // kenny
+console.log ( foo1['name'] );   // kenny
+console.log ( foo1.nickname );  // undefined
+
+
+/* 프로퍼티 갱신 */
+console.log ( "__KENNY__ 프로퍼티 갱신");
+foo1.major = 'computer science';
+console.log ( foo1.major );     // computer science
+console.log ( foo1['major']);   // computer science
+
+
+/* 프로퍼티 동적생성 */
+console.log ( "__KENNY__ 프로퍼티 동적생성");
+foo1.age = 32;
+console.log ( foo1.age );       // 32
+console.log ( foo1 );           // Object 
+
+````
+
+### 3.3.3 대괄호 표기법
+- 반드시 사용해야 하는 경우 : 프로퍼티명이 `표현식`이거나 `예약어`인 경우
+- 주의사항
+    1. 문자열형태('')로 접근해야 함
+    2. 그렇지 않으면, 내부적으로 toString() 메서드를 통해 올바르지 않은 값으로 접근됨
+````javascript
+foo1['full-name'] = 'kenny.k';
+console.log ( foo1['full-name'] );    // kenny.k
+// console.log ( foo1[full-name] );
+console.log ( foo1.full-name );       // NaN
+console.log ( foo1.full );            // undefined
+
+
+// 모든 프로퍼티 출력
+console.log ( "__KENNY__ 모든 프로퍼티 출력");
+var prop;
+for ( prop in foo1 ) {
+    console.log ( prop, foo1[prop] ); // name Kenny ...
+}
+
+
+// 객체 프로퍼티 삭제
+console.log ( "__KENNY__ 객체 프로퍼티 삭제");
+console.log ( foo1.age );             // 32
+delete foo1.age; 
+console.log ( foo1.age );             // undefined
+````
+
+## 3.3 참조 타입의 특성
+- 모든 연산이 실제값이 아닌 `참조값`으로 처리됨.
+- 변수가 담고 있는 값은 실제값이 아니라, 참조값임.
+
+### 3.3.1 참조 변수
+- 변수 `objA`는 리터럴로 생성된 객체를 가리키는 참조값을 저장한다.
+- `objA 객체`는 `참조변수 objA`가 가리키고 있는 객체 ( 편의상 객체의 이름을 참조변수의 이름으로 사용한 의미임 )
+````javascript
+console.log ( "__KENNY__ 참조변수");
+var objA = {
+    val : 40
+};
+var objB = objA;
+
+console.log ( objA.val, objB.val );    // 40 40
+
+objB.val = 50;
+// objA와 objB는 같은 값을 참조하고 있음
+console.log ( objA.val, objB.val );    // 50 50
+````
+
+### 3.3.2 객체 비교
+- 객체의 프로퍼티값을 비교하는 것이 아니라, 참조값을 비교함.
+````javascript
+console.log ( "__KENNY__ 객체 비교");
+var a = 100;
+var b = 100;
+
+var objAA = { val : 100 };
+var objBB = { val : 100 };
+var objCC = objBB;
+
+console.log ( a == b );           // true
+console.log ( objAA == objBB );   // false
+console.log ( objBB == objCC );   // true
+console.log ( objAA === objBB );  // false
+console.log ( objBB === objCC );  // true
+````
+
+### 3.3.3 Call by Reference
+- 기본타입이 함수의 매개변수로 전달되었을때 : Call by Value 방식
+- 참조타입이 함수의 매개변수로 전달되었을때 : Call by Reference 방식
+````javascript
+console.log ( "__KENNY__ Call by Reference");
+
+var aaa = 100;
+var objAAA = { val:100 };
+
+function changeArgs ( aaa, objAAA ) {
+    aaa = 200;
+    objAAA.val = 200;
+}
+
+console.log ( aaa );          // 100
+console.log ( objAAA );       // Object --> val = 100
+
+changeArgs ( aaa, objAAA );   
+
+console.log ( aaa );          // 100
+console.log ( objAAA );       // Object --> val = 200
+````
 
 ## 3.4 프로토타입
+ - 자바스크립트의 모든 객체는, 자신의 `'부모' 역할을 하는 객체와 연결`되어 있다.
+ - `부모의 프로퍼티를 자신의 것`처럼 사용할 수 있다.
+ - 이 때, 부모객체를 `'프로토타입 객체(프로토타입)'` 라고 한다.
+ - 모든 객체는 프로토타입 객체를 가리키는 `'__proto__'와 같은 숨겨진 프로퍼티`가 있다 ( ECMAScript 명세에서는 '[[Prototype]]' )
+ - 모든 객체의 프로토타입은 자바스크립트의 `룰에 따라 객체 생성시 결정`된다 --> 프로토타입체이닝은 Chapter4에서..
+ - 객체 리터럴 방식으로 생성된 객체의 프로토타입은 `Object.prototype`이 된다.
+````javascript
+var foo = {
+      name  : 'kenny'
+    , age   : 32
+};
 
+console.log ( foo.toString() );   // object --> toString() 메서드가 없지만 사용가능
+console.dir ( foo );              // Object
+````
 
 ---
 
