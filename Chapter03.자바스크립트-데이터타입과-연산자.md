@@ -137,7 +137,7 @@ console.log ( foo1.age );       // 32
 console.log ( foo1 );           // Object 
 
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/03.Object-Property.js)
 ### 3.3.3 대괄호 표기법
 - 반드시 사용해야 하는 경우 : 프로퍼티명이 `표현식`이거나 `예약어`인 경우
 - 주의사항
@@ -165,7 +165,7 @@ console.log ( foo1.age );             // 32
 delete foo1.age; 
 console.log ( foo1.age );             // undefined
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/03.Object-Property.js)
 ## 3.3 참조 타입의 특성
 - 모든 연산이 실제값이 아닌 `참조값`으로 처리됨.
 - 변수가 담고 있는 값은 실제값이 아니라, 참조값임.
@@ -186,7 +186,7 @@ objB.val = 50;
 // objA와 objB는 같은 값을 참조하고 있음
 console.log ( objA.val, objB.val );    // 50 50
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
 ### 3.3.2 객체 비교
 - 객체의 프로퍼티값을 비교하는 것이 아니라, 참조값을 비교함.
 ````javascript
@@ -204,7 +204,7 @@ console.log ( objBB == objCC );   // true
 console.log ( objAA === objBB );  // false
 console.log ( objBB === objCC );  // true
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
 ### 3.3.3 Call by Reference
 - 기본타입이 함수의 매개변수로 전달되었을때 : Call by Value 방식
 - 참조타입이 함수의 매개변수로 전달되었을때 : Call by Reference 방식
@@ -227,7 +227,7 @@ changeArgs ( aaa, objAAA );
 console.log ( aaa );          // 100
 console.log ( objAAA );       // Object --> val = 200
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
 ## 3.4 프로토타입
  - 자바스크립트의 모든 객체는, 자신의 `'부모' 역할을 하는 객체와 연결`되어 있다.
  - `부모의 프로퍼티를 자신의 것`처럼 사용할 수 있다.
@@ -244,7 +244,7 @@ var foo = {
 console.log ( foo.toString() );   // object --> toString() 메서드가 없지만 사용가능
 console.dir ( foo );              // Object
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/05.Prototype.js)
 ---
 
 ### 3.5.1 배열 리터럴
