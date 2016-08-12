@@ -35,7 +35,7 @@ console.log ( str );  // test --> 길이가 1인 문자열만 해당
 str = 'TEST';
 console.log ( str );  // TEST
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
 ### 3.1.3 Boolean
 * true 혹은 false를 나타냄
 ````javascript
@@ -66,7 +66,7 @@ console.log( typeof intNum    // Number
     , typeof emptyVar         // undefined
     , typeof nullVar );       // Object
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
 
 ## 3.2 자바스크립트 참조 타입 ( 객체 타입 )
 - 기본타입을 제외한 모든 타입은 `객체` ( 참조타입 == 객체 ).
@@ -104,7 +104,7 @@ console.log ( foo2 );         // Object
 
 // 3번 : Chapter4 에서 다룸
 ````
-
+[소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/02.Reference-Type.js)
 ### 3.2.2 객체의 프로퍼티
 - 접근 표기법 : `대괄호` / `.`
 - 읽기, 갱신, 동적생성 가능
