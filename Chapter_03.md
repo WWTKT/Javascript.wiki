@@ -11,9 +11,9 @@ Tony@kakao**bank**
 ```javascript
 var colorArr = ['orange', 'yellow', 'blue', 'green', 'red'];
 
-console.log(colorArr[0]);
-console.log(colorArr[1]);
-console.log(colorArr[4]);
+console.log(colorArr[0]);   // orange
+console.log(colorArr[1]);   // yellow
+console.log(colorArr[4]);   // red
 ```
 
 ---
@@ -22,7 +22,7 @@ console.log(colorArr[4]);
 
 ```javascript
 var emptyArr = [];
-console.log(emptyArr[0]);
+console.log(emptyArr[0]);   // undefined
 
 
 emptyArr[0] = 100;
@@ -30,13 +30,14 @@ emptyArr[1] = undefined;
 emptyArr[3] = 'eight';
 emptyArr[7] = true;
 
-console.log(emptyArr);
-console.log(emptyArr.length);
+console.log(emptyArr);      // Array[8]
+console.log(emptyArr.length);   // 8
 
 
 var arr;
 for( arr in emptyArr) {
     console.log(emptyArr[arr]);
+    // 100 -> undefined -> eight -> true
 }
 ```
 
@@ -46,7 +47,7 @@ for( arr in emptyArr) {
 - 배열 내에 가장 큰 인덱스에 1을 더한 값
 - 실제 메모리는 length 크기처럼 할당되지는 않음
 
-```
+```javascript
 var arr = [0, 1, 2];
 console.log(arr.length);
 
@@ -64,7 +65,7 @@ console.log(arr[2]);
 
 #### 3.5.3.1 배열 표준 메서드와 length 프로퍼티
 - `push()`: 배열의 현재 length 값의 위치에 새로운 원소값을 추가
-```
+```javascript
 var arr = ['zero', 'one', 'two'];
 
 arr.push('three');
@@ -80,7 +81,7 @@ console.log(arr);
 ### 3.5.4 배열과 객체 1/2
 - 배열과 객체의 생성
 
-```
+```javascript
 var colorsArray = ['orange', 'yellow', 'green'];
 console.log(colorsArray[0]);
 console.log(colorsArray[1]);
@@ -99,7 +100,7 @@ var colorsObj = {
 - `typeof` 연산자 비교
 - `length` 프로퍼티 존재 여부
 - 배열 표준 메서드 호출 여부
-```
+```javascript
 console.log(colorsObj[0]);
 console.log(colorsObj[1]);
 console.log(colorsObj[2]);
@@ -119,7 +120,7 @@ colorsObj.push('red');
 ### 3.5.4 배열과 객체 > 프로토타입
 - 객체와 배열의 프로토타입 비교
 
-```
+```javascript
 var emptyArray = [];
 var emptyObj = {};
 
@@ -134,7 +135,7 @@ _크롬에서만 확인 가능_
 - 배열도 자바스크립트 객체, 따라서 동적으로 프로퍼티 추가 가능
 - 배열의 `length`프로퍼티는 가장 큰 인덱스가 변했을 경우에만 변경됨
 
-```
+```javascript
 var arr = ['zero', 'one', 'two'];
 console.log(arr.length);
 arr.color = 'blue';
@@ -153,7 +154,7 @@ console.dir(arr);
 ### 3.5.6 배열의 프로퍼티 열거
 이전 페이지에서 연결
 
-```
+```javascript
 for(var prop in arr) {
     console.log(prop, arr[prop]);
 }
@@ -168,7 +169,7 @@ for(var i = 0 ; i < arr.length ; i++ ) {
 ### 3.5.7 배열 요소 삭제
 - `delete`연산자
 
-```
+```javascript
 var arr = ['zero', 'one', 'two', 'three'];
 delete arr[2];
 
@@ -180,7 +181,7 @@ for(var prop in arr) {
 }
 ```
 - `splice()`메서드
-```
+```javascript
 var arr = ['zero', 'one', 'two', 'three'];
 
 arr.splice(2, 1);
@@ -195,8 +196,14 @@ console.log(arr.length);
 - 호출할 때 인자가 1개&숫자일 경우: 인자를 length로 갖는 빈배열 생성
 - 그외의 경우: 호출된 인자를 요소로 갖는 배열 생성
 
-```
+```javascript
+var foo = new Array(3);
+console.log(foo);           // Array[3] length만 존재
+console.log(foo.length);    // 출력값 3
 
+var bar = new Array(1,2,3);
+console.log(bar);           // [1, 2, 3] 원소를 가진 Array[3]
+console.log(bar.length);    // 출력값 3
 ```
 
 ---
@@ -205,8 +212,15 @@ console.log(arr.length);
 - 유사 배열 객체: `length`프로퍼티를 가진 객체
 - `apply()`메서드를 사용하면 표준 배열 메서드 활용 가능
 
-```
+```javascript
+var arr = ['bar'];
+var obj = {name: 'foo', length: 1};
 
+arr.push('baz');
+console.log(arr); // Array[2] -> ['bar', 'baz']
+
+Array.prototype.push.apply(obj, ['baz']);
+console.log(obj); // Object -> {1: 'baz', length:2, name:'foo'}
 ```
 
 ---
@@ -215,8 +229,11 @@ console.log(arr.length);
 - 기본값은 메서드 처리 순간에 객체로 변환된 다음 표준메서드 호출
 - 메서드 호출이 끝나면 다시 기본값으로 복귀
 
-```
+```javascript
+var num = 0.5;
+console.log(num.toExponential(1)); // 5.0e-1
 
+console.log("test".charAt(2)); // s
 ```
 
 ---
@@ -226,8 +243,16 @@ console.log(arr.length);
 - 더하기 연산
 - 문자열 연결 연산
 
-```
+```javascript
+var add1 = 1 + 2;
+var add2 = 'my ' + 'string';
+var add3 = 1 + 'string';
+var add4 = 'string' + 2;
 
+console.log(add1);  // 3
+console.log(add2);  // my string
+console.log(add3);  // 1string
+console.log(add4);  // string2
 ```
 
 ---
@@ -254,8 +279,9 @@ console.log(arr.length);
 - ==(동등): 비교하려는 피연산자의 타입이 다를 경우에 타입 변환 후 비교
 - ===(일치): 타입이 다를 경우에 타입 변경하지 않고 비교
 
-```
-
+```javascript
+console.log( 1 == '1');     // true
+console.log( 1 === '1');    // false
 ```
 
 ---
@@ -263,6 +289,15 @@ console.log(arr.length);
 ### 3.7.4 !! 연산자
 - !!: 피연산자를 불린값으로 변환
 
-```
-
+```javascript
+console.log(!!0);   // false
+console.log(!!1);   // true
+console.log(!!'string');    // true
+console.log(!!'');          // false
+console.log(!!true);        // true
+console.log(!!false);       // false
+console.log(!!null);        // false
+console.log(!!undefined);   // false
+console.log(!!{});          // true
+console.log(!![1,2,3]);     // true
 ```
