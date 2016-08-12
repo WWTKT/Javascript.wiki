@@ -28,6 +28,7 @@
 ## 참조링크
 * [Git 작업취소 명령어](http://ecogeo.tistory.com/276)
 * [Git Commit / Push 유저 변경](http://minsone.github.io/git/why-are-my-commits-linked-to-the-wrong-user)
+* [Git Push HTTP 403 오류시](http://stackoverflow.com/questions/7438313/pushing-to-git-returning-error-code-403-fatal-http-request-failed)
 
 ***
 
