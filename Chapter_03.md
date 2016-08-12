@@ -1,6 +1,115 @@
-TEST
+
 #  3 자바스크립트 데이터 타입과 연산자
 Tony@kakao**bank**
+Kenny@kakao**bank**
+
+## 3.1 자바스크립트 기본 타입
+- 기본타입 : Number, String, Boolean, Null, Undefined
+
+### 3.1.1 숫자
+1) 모든 숫자를 `64비트 부동소수점` 형태로 저장
+2) 정수와 소수를 나누지 않으므로, 나눗셈연산시 주의필요
+````javascript
+var intNum      = 10;
+var floatNum    = 0.1;
+
+// 2번
+var divied = 5 / 2;    
+console.log ( divied );               // 2.5
+console.log ( Math.floor(divied) );   // 2
+````
+
+### 3.1.2 String
+1. `'` 와 `''` 모두 사용 가능
+2. 한번 정의된 문자열은 변하지 않음 : 길이가 1인 문자열만 해당
+````javascript
+var singleQuoteStr  = 'single quote string';
+var doubleQuoteStr  = "double quote string";
+var singleChar      = 'a';
+
+// 2번
+var str = 'test';
+console.log ( str[0], str[1], str[2], str[3]);  // t e s t
+str[0] = 'T';
+console.log ( str );  // test --> 길이가 1인 문자열만 해당
+str = 'TEST';
+console.log ( str );  // TEST
+````
+
+### 3.1.3 Boolean
+* true 혹은 false를 나타냄
+````javascript
+var boolVar = true;
+````
+
+### 3.1.4 Null 과 Undefined
+1. 둘 다 모두 값이 비어있음을 의미.
+2. 디폴트 값은 undefined
+3. undefined는 `타입`이자 `값`을 나타냄
+4. undefined는 선언만되고 값이 할당되지 않은 상태
+5. null은 선언 후 값이 null로 할당된 상태 ( null의 타입은 Object )
+````javascript
+var nullVar = null;
+
+// 5번
+console.log ( typeof nullVar === null );  // false
+console.log ( nullVar === null );         // true
+
+
+// 콘솔로그 출력
+console.log( typeof intNum    // Number
+    , typeof floatNum         // Number
+    , typeof singleQuoteStr   // String
+    , typeof doubleQuoteStr   // String
+    , typeof singleChar       // String
+    , typeof boolVar          // Boolean
+    , typeof emptyVar         // undefined
+    , typeof nullVar );       // Object
+````
+
+
+## 3.2 자바스크립트 참조 타입 ( 객체 타입 )
+- 기본타입을 제외한 모든 타입은 `객체` ( 참조타입 == 객체 ).
+- 객체는 `'key : value'`의 프로퍼티를 담는 컨테이너.
+- 객체의 프로퍼티는 기본타입과 객체 모두를 담을 수 있음.
+- 함수를 가리키는 객체의 프로퍼티는 `메서드`라 함.
+
+### 3.2.1 객체의 생성
+- 클래스의 개념 없음
+1. 기본 Object() 생성자 함수 사용.
+2. 객체 리터럴 사용.
+3. 생성자함수를 사용.
+````javascript
+// 1번
+var foo1 = new Object();
+
+foo1.name    = 'kenny';
+foo1.age     = 32;
+foo1.gender  = 'male';
+
+console.log ( typeof foo1 );  // Object
+console.log ( foo1 );         // Object
+
+
+// 2번
+var foo2 = {
+      name      : 'kenny'
+    , age       : 32
+    , gender    : 'male'
+};
+
+console.log ( typeof foo2 );  // Object
+console.log ( foo2 );         // Object
+
+
+// 3번 : Chapter4 에서 다룸
+````
+
+## 3.3 참조 타입의 특성
+
+
+## 3.4 프로토타입
+
 
 ---
 
