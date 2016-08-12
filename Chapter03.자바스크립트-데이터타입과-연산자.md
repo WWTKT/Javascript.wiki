@@ -6,6 +6,8 @@ Kenny@kakao**bank**
 ## 3.1 자바스크립트 기본 타입
 - 기본타입 : Number, String, Boolean, Null, Undefined
 
+---
+
 ### 3.1.1 숫자
 1. 모든 숫자를 `64비트 부동소수점` 형태로 저장
 2. 정수와 소수를 나누지 않으므로, 나눗셈연산시 주의필요
@@ -19,6 +21,9 @@ console.log ( divied );               // 2.5
 console.log ( Math.floor(divied) );   // 2
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
+
+---
+
 ### 3.1.2 String
 1. `'` 와 `''` 모두 사용 가능
 2. 한번 정의된 문자열은 변하지 않음 : 길이가 1인 문자열만 해당
@@ -36,11 +41,16 @@ str = 'TEST';
 console.log ( str );  // TEST
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
+
+---
+
 ### 3.1.3 Boolean
 * true 혹은 false를 나타냄
 ````javascript
 var boolVar = true;
 ````
+
+---
 
 ### 3.1.4 Null 과 Undefined
 1. 둘 다 모두 값이 비어있음을 의미.
@@ -68,11 +78,15 @@ console.log( typeof intNum    // Number
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/01.Default-Type.js)
 
+---
+
 ## 3.2 자바스크립트 참조 타입 ( 객체 타입 )
 - 기본타입을 제외한 모든 타입은 `객체` ( 참조타입 == 객체 ).
 - 객체는 `'key : value'`의 프로퍼티를 담는 컨테이너.
 - 객체의 프로퍼티는 기본타입과 객체 모두를 담을 수 있음.
 - 함수를 가리키는 객체의 프로퍼티는 `메서드`라 함.
+
+---
 
 ### 3.2.1 객체의 생성
 - 클래스의 개념 없음
@@ -105,6 +119,9 @@ console.log ( foo2 );         // Object
 // 3번 : Chapter4 에서 다룸
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/02.Reference-Type.js)
+
+---
+
 ### 3.2.2 객체의 프로퍼티
 - 접근 표기법 : `대괄호` / `.`
 - 읽기, 갱신, 동적생성 가능
@@ -138,6 +155,9 @@ console.log ( foo1 );           // Object
 
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/03.Object-Property.js)
+
+---
+
 ### 3.3.3 대괄호 표기법
 - 반드시 사용해야 하는 경우 : 프로퍼티명이 `표현식`이거나 `예약어`인 경우
 - 주의사항
@@ -166,9 +186,14 @@ delete foo1.age;
 console.log ( foo1.age );             // undefined
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/03.Object-Property.js)
+
+---
+
 ## 3.3 참조 타입의 특성
 - 모든 연산이 실제값이 아닌 `참조값`으로 처리됨.
 - 변수가 담고 있는 값은 실제값이 아니라, 참조값임.
+
+---
 
 ### 3.3.1 참조 변수
 - 변수 `objA`는 리터럴로 생성된 객체를 가리키는 참조값을 저장한다.
@@ -187,6 +212,9 @@ objB.val = 50;
 console.log ( objA.val, objB.val );    // 50 50
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
+
+---
+
 ### 3.3.2 객체 비교
 - 객체의 프로퍼티값을 비교하는 것이 아니라, 참조값을 비교함.
 ````javascript
@@ -205,6 +233,9 @@ console.log ( objAA === objBB );  // false
 console.log ( objBB === objCC );  // true
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
+
+---
+
 ### 3.3.3 Call by Reference
 - 기본타입이 함수의 매개변수로 전달되었을때 : Call by Value 방식
 - 참조타입이 함수의 매개변수로 전달되었을때 : Call by Reference 방식
@@ -228,6 +259,9 @@ console.log ( aaa );          // 100
 console.log ( objAAA );       // Object --> val = 200
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/04.Reference-Type-Specification.js)
+
+---
+
 ## 3.4 프로토타입
  - 자바스크립트의 모든 객체는, 자신의 `'부모' 역할을 하는 객체와 연결`되어 있다.
  - `부모의 프로퍼티를 자신의 것`처럼 사용할 수 있다.
