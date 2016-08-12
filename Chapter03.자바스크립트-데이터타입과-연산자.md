@@ -245,6 +245,7 @@ console.log ( foo.toString() );   // object --> toString() 메서드가 없지�
 console.dir ( foo );              // Object
 ````
 [소스보기](https://github.com/WWTKT/Javascript/blob/master/Chapter3/js/05.Prototype.js)
+
 ---
 
 ### 3.5.1 배열 리터럴
