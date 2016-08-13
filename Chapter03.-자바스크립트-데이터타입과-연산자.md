@@ -3,10 +3,12 @@
 Tony@kakao**bank**  
 Kenny@kakao**bank**  
 
+
+---
+
 ## 3.1 자바스크립트 기본 타입
 - 기본타입 : Number, String, Boolean, Null, Undefined
 
----
 
 ### 3.1.1 숫자
 1. 모든 숫자를 `64비트 부동소수점` 형태로 저장
@@ -282,6 +284,7 @@ console.dir ( foo );              // Object
 
 ---
 
+## 3.5 배열
 ### 3.5.1 배열 리터럴
 - `[]`대괄호 사용
 - 각 요소의 값만을 포함
