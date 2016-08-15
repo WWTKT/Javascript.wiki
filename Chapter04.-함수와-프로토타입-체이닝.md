@@ -1,5 +1,5 @@
 # 4 함수와 프로토타입 체이닝
-Tony@kakao**bank**
+Tony@kakao**bank** 
 Kenny@kakao**bank**
 
 ---
@@ -49,4 +49,323 @@ function add(x, y) {
 }
 
 console.log(add(3, 4));	// 7
+```
+
+---
+
+### 4.1.3 함수 표현식 방식으로 함수 생성하기 (익명함수)
+- 함수도 하나의 값으로 취급됨
+- 함수도 숫자나 문자열처럼 변수에 할당하는 것이 가능
+- 함수표현식: 함수 리터럴로 하나의 함수를 만들고, 여기서 생성된 함수를 변수에 할당하여 함수를 생성하는 것
+
+```javascript
+// add() 함수 표현식
+var add = function(x, y) {
+    return x+y;
+};
+
+var plus = add;
+
+console.log(add(3,4));  // 7
+console.log(plus(5,6)); // 11
+```
+
+---
+
+### 4.1.3 함수 표현식 방식으로 함수 생성하기 (기명함수)
+- 함수 이름이 포함된 함수 표현식
+- 함수를 재귀적으로 호출하거나 디버거 등에서 함수를 구분할 때 사용
+
+```javascript
+var factorialVar = function factorial(n) {
+    if(n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+};
+
+console.log(factorialVar(3));   // 6
+console.log(factorial(3));
+// Uncaught ReferenceError: factorial is not defined(…)
+```
+
+---
+
+###  [참고] 함수선언문과 함수표현식에서의 세미콜론(;)
+- 선언문 방식으로 선언된 함수의 경우는 함수끝에 세미콜론을 붙이지 않음
+- 함수표현식 방식의 경우라면 세미콜론을 붙이는 것을 권장
+
+```javascript
+var func = function () {
+    return 42;
+}
+(function() {
+    console.log("function called");
+})();
+// Uncaught TypeError: (intermediate value)(...) is not a function(…)
+```
+[참조] [Airbnb JavaScript 스타일가이드](https://github.com/tipjs/javascript-style-guide)
+
+---
+
+### 4.1.4 Function() 생성자 함수를 통한 함수 생성하기
+- 자바스크립트의 함수도 `Function()`이라는 기본 내장 생성자 함수로 생성된 객체임
+
+```javascript
+var add = new Function('x', 'y', 'return x + y');
+
+console.log(add(3,4));      // 7
+```
+- 자주 사용되지 않음
+- 다른 사람이 작성한 소스를 분석할때 나오는 경우가 있으므로 상식 수준으로 알아두면 됨
+
+---
+
+### 4.1.5 함수 호이스팅
+
+- 함수 호이스팅: 함수 선언문 형태로 정의한 함수의 유효 범위는 코드의 맨 처음부터 시작
+- 호이스팅의 원인: 자바스크립트의 변수 생성과 초기화의 작업이 분리되서 진행되기 때문임 (5장에서 자세히)
+
+```
+console.log(add(2,3));  // 5
+
+// 함수 선언문 형태로 add() 함수 정의
+function add(x, y) {
+    return x + y;
+}
+
+console.log(add(3, 4)); // 7
+```
+
+> "함수 호이스팅은 함수를 사용하기 전에 반드시 선언해야 한다는 규칙을 무시하므로 코드의 구조를 엉성하게 만들 수도 있다." *더글라스 크락포드*
+
+---
+
+## 4.2 함수 객체: 함수도 객체다
+### 4.2.1 자바스크립트에서는 함수도 객체다
+- 코드 실행
+- 프로퍼티를 가질 수 있음
+
+```javascript
+//함수 선언 방식으로 add()함수 정의
+function add(x, y) {
+    return x + y;
+}
+
+
+// add() 함수 객체에 result, status 프로퍼티 추가
+add.result = add(3, 2);
+add.status = 'OK';
+
+console.log(add.result);    // 5
+console.log(add.status);    // OK
+```
+
+---
+
+### 4.2.2 자바스크립트에서 함수는 값으로 취급된다
+일급객체 (First Class)
+- 리터럴에 의해 생성
+- 변수나 배열의 요소, 객체의 프로퍼티 등에 할당 가능
+- 함수의 인자로 전달 가능
+- 함수의 리턴값으로 리턴 가능
+- 동적으로 프로퍼티를 생성 및 할당 가능
+
+[참조] [wiki: 일급 객체](https://ko.wikipedia.org/wiki/%EC%9D%BC%EA%B8%89_%EA%B0%9D%EC%B2%B4)
+
+---
+
+#### 4.2.2.1 변수나 프로퍼티의 값으로 할당
+```javascript
+//변수에 함수 할당
+var foo = 100;
+var bar = function() {return 100;};
+console.log(bar());     // 100
+
+// 프로퍼티에 함수 할당
+var obj = {};
+obj.baz = function () {
+    return 200;
+};
+console.log(obj.baz()); // 200
+```
+
+---
+
+
+#### 4.2.2.2 함수 인자로 전달
+```javascript
+// 함수 표현식으로 foo() 함수 생성
+var foo = function (func) {
+    func();
+};
+
+// foo() 함수 실행
+foo(function () {
+    console.log('Function can be used as the argument.');
+});
+
+// 결과 Function can be used as the argument.
+```
+
+---
+
+#### 4.2.2.3 리턴값으로 활용
+
+```javascript
+// 함수를 리턴하는 foo() 함수 정의
+var foo = function () {
+    return function () {
+        console.log('this function is the return value.');
+    };
+};
+
+foo();      // 아무 값도 출력되지 않음
+var bar = foo();
+bar();      // this function is the return value.
+```
+
+---
+
+### 4.2.3 함수 객체의 기본 프로퍼티
+
+```javascript
+function add(x, y) {
+    return x+y;
+}
+
+console.dir(add);
+```
+
+> length와 prototype 프로퍼티를 가져야 한다.
+> [*ECMA 15.3.3 Properties of the Function Constructor*](http://www.ecma-international.org/ecma-262/5.1/#sec-15.3.3)
+
+---
+
+#### 4.2.3.1 length 프로퍼티
+- ECMAScript에서 정한 모든 함수가 가져야 하는 표준 프로퍼티
+- 함수가 정상적으로 실행될 때 기대되는 인자의 개수
+
+```javascript
+function func0() {
+}
+
+function func1(x) {
+    return x;
+}
+
+function func2(x , y) {
+    return x + y;
+}
+
+function func3(x, y, z) {
+    return x + y + z;
+}
+
+console.log('func0.length - ' + func0.length);  // func0.length - 0
+console.log('func1.length - ' + func1.length);  // func1.length - 1
+console.log('func2.length - ' + func2.length);  // func2.length - 2
+console.log('func3.length - ' + func3.length);  // func3.length - 3
+```
+
+---
+
+#### 4.2.3.2 prototype 프로퍼티
+- 함수가 생성될 때 만들어짐
+- constructor 프로퍼티 하나만 있는 객체를 가리킴
+
+```javascript
+// My function() 함수 정의
+function myFunction() {
+    return true;
+}
+
+console.dir(myFunction.prototype);
+// constructor와 __proto__를 가진 Object
+
+console.dir(myFunction.prototype.constructor);
+// myFunction() 함수를 가리킴
+```
+
+---
+
+## 4.3 함수의 다양한 형태
+### 4.3.1 콜백 함수
+- 함수이름은 선택사항 (익명항수)
+- 익명함수의 대표적인 용도가 **콜백함수**
+- 콜백함수의 대표적인 사용 예가 자바스크립트에서의 이벤트 핸들러 처리
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <script>
+        // 페이지 로드 시 호출될 콜백 함수
+        window.onload = function () {
+            alert('This is the callback function.');
+        };
+    </script>
+</body>
+</html>
+```
+
+---
+
+### 4.3.2 즉시 실행 함수
+
+- 함수를 정의함과 동시에 바로 실행하는 함수
+- 최초 한 번의 실행만을 필요로 하는 초기화 코드 부분에 사용
+- jQuery와 같은 자바스크립트 라이브러리나 프레임워크 소스들에서 사용
+- 자바스크립트에서는 함수 유효 범위를 지원하는데, 라이브러리 코드를 이렇게 즉시 실행 함수 내부에 정의해두게 되면 라이브러리 내의 변수들은 함수 외부에서 접근할 수 없음
+
+```javascript
+(function (name) {
+    console.log('This is the immediate function --> ' + name);
+})('foo');
+// This is the immediate function --> foo
+```
+
+---
+
+### 4.3.3 내부 함수
+- 함수 내부에 정의된 함수
+- *클로저*를 생성하거나 부모 함수 코드에서 외부에서의 접근을 막고 독립적인 헬퍼 함수를 구현하는 용도
+- 내부 함수에서는 자신을 둘러싼 부모 함수의 변수에 접근이 가능
+- 내부 함수는 일반적으로 부모 함수 내부에서만 호출이 가능
+
+```javascript
+function parent() {	// parent() 함수 정의
+    var a = 100;
+    var b = 200;
+
+    function child() {     // child() 내부 함수 정의
+        var b = 300;
+        console.log(a); // 100 
+        console.log(b); // 300
+    }
+    child();
+    console.log(b); // 200
+}
+parent();
+child();    // Uncaught ReferenceError: child is not defined(…)
+```
+
+---
+
+
+### 4.3.4 함수를 리턴하는 함수
+- 함수는 일급 객체이므로 일반 값처럼 함수 자체를 리턴할 수 있음
+- 함수를 호출함과 동시에 다른 함수로 바꿀 수 있음
+- 자기 자신을 재정의하는 함수를 구현할 수 있음
+
+```javascript
+var self = function () {
+    console.log('a');
+    return function () {
+        console.log('b');
+    };
+};
+
+self = self();  // a
+self(); // b - 리턴받은 새로운 함수 호출
 ```
