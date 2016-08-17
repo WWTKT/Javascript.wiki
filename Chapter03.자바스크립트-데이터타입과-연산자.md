@@ -3,6 +3,8 @@
 Tony@kakao**bank**  
 Kenny@kakao**bank**  
 
+---
+
 ## 3.1 자바스크립트 기본 타입
 - 기본타입 : Number, String, Boolean, Null, Undefined
 
