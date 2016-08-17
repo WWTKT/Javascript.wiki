@@ -267,7 +267,6 @@ console.log('func1.length - ' + func1.length);  // func1.length - 1
 console.log('func2.length - ' + func2.length);  // func2.length - 2
 console.log('func3.length - ' + func3.length);  // func3.length - 3
 ```
-
 ---
 
 #### 4.2.3.2 prototype 프로퍼티
