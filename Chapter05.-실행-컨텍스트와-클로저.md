@@ -119,6 +119,7 @@ execute ( 3, 4 );
 - param1, param2, a, b, func 프로퍼티가 생성되고 각각 `3, 4, undefined, undefined, func()`이 매핑됨.
 - a, b는 표현식 실행 후 할당됨.
 - 선언문으로 작성된 함수는 변수 생성시점에 해당 함수를 참조할 수 있음.
+
 ---
 
 ### 5.2.5 this 바인딩
