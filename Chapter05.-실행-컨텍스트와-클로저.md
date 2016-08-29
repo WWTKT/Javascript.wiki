@@ -174,10 +174,79 @@ execute ( 3, 4 );
 ---
 
 ### 5.3.1 전역 실행 컨텍스트의 스코프 체인
-- 전역 실행 컨텍스트 생성 --> 활성 객체 생성 --> 
+1. 전역 실행 컨텍스트 생성
+2. 활성 객체 생성
+3. 스코프 정보 생성 - 참조할 상위 컨택스트가 없음
+4. 스코프 체인은 자기자신 ( 전역객체 ) 만 가짐.
+````javascript
+var var1 = 1;
+var var2 = 2;
+console.log ( var1 );	// 1
+console.log ( var2 );	// 2
+
+````
 ---
 
 ### 5.3.2 함수를 호출한 경우 생성되는 실행 컨택스트의 스코프 체인
+1. 전역 실행 컨택스트 생성
+2. 활성 객체 생성
+3. func() 함수 객체 생성
+4. func() 함수 객체의 [[scope]] 프로퍼티는 전역 객체를 가리킴
+5. func() 함수 실행
+6. func 실행 컨택스트 생성
+7. func의 스코프 체인([[scope]])은 실행된 함수의 [[scope]] 프로퍼티를 복사 후, 현재 생성된 활성 객체를 스코프 체인 맨 앞에 추가
+````javascript
+var var1 = 1;
+var var2 = 2;
+
+function func() {
+	var var1 = 10;
+    var var2 = 20;
+    console.log ( var1 );	// 10
+    console.log ( var2 );	// 20
+}
+
+func();
+console.log ( var1 );		// 1
+console.log ( var2 );		// 2
+````
+---
+
+### 5.3.2.1 함수 호출시 스코프 체인 정리
+1. 각 함수 객체는 `[[scope]]` 프로퍼티로 현재 컨택스트의 스코프 체인을 참조.
+2. 함수 호출시 생성되는 컨택스트는 함수 객체의 `[[scope]]` 프로퍼티를 복사하고, 새롭게 생성된 활성 객체를 체인의 맨 앞에 추가.
+3. `스코프 체인` = 현재 실행 컨택스트의 변수 객체 + 상위 컨택스트의 스코프 체인.
+4. `스코프 체인`은 전역코드와 함수에서의 변수에 대한 유효 범위를 정의.
+5. `프로토타입 체인`은 프로퍼티에 대한 접근 범위를 정의.
+````javascript
+var value = "value1";
+
+function printValue () {
+	return value;
+}
+
+function printFunc ( func ) {
+	var value = "value2";
+    console.log ( func() );
+}
+
+printFunc ( printValue );		// value1
+````
 
 ---
 
+### 5.3.2.2 함수 호이스팅의 이해 
+````javascript
+foo();										// type에러
+bar();										// undefined
+
+var foo = function () {
+	console.log ( "foo and x = " + x );
+}
+
+function bar() {
+	console.log ( "bar and x = " + x );
+}
+
+var x = 1;
+````
