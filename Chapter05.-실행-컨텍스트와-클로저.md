@@ -252,3 +252,213 @@ function bar() {
 
 var x = 1;
 ````
+
+---
+
+## 5.4 클로저
+### 5.4.1 클로저의 개념
+
+- 클로저: 이미 생명 주기가 끝난 외부 함수의 변수를 참조하는 함수
+- 함수를 일급객체로 취급하기 때문에 가능 (return으로 함수를 전달)
+- 자유변수`Free variable`: 클로저로 참조되는 외부 변수
+> 클로저: 자유 변수에 엮여있는 함수
+
+```javascript
+function outerFunc() {
+    var x = 10;                     // 자유 변수
+    var innerFunc = function () {   // 클로저
+        console.log(x);
+    }
+    return innerFunc;
+}
+
+var inner = outerFunc();
+inner();        // 10
+```
+
+---
+
+### 5.4.2 클로저의 활용
+- 클로저는 성능적인 면과 자원적인 면에서 약간 손해를 볼수 있음
+- 클로저를 잘 활용하려면 경험이 가장 중요하게 작용
+
+#### 5.4.2.1 특정 함수에 사용자가 정의한 객체의 메서드 연결하기 (1/2)
+```javascript
+function HelloFunc() {
+    this.greeting = "hello";        // this -> 객체를 가리킴
+}
+
+HelloFunc.prototype.call = function (func) {
+    func ? func(this.greeting) : this.func(this.greeting);
+};
+var userFunc = function (greeting) {
+    console.log(greeting);
+};
+function tonyFunc(greeting) { console.log(greeting + " tony"); }
+
+var objHello = new HelloFunc(); // 객체 생성
+objHello.func = userFunc;       // 객체의 func가 userFunc를 참조
+objHello.call();        // hello
+objHello.call(tonyFunc);    // hello tony
+```
+
+---
+
+#### 5.4.2.1 특정 함수에 사용자가 정의한 객체의 메서드 연결하기 (2/2)
+
+```javascript
+function  saySomething(obj, methodName, name) {
+    return (function (greeting) {
+        return obj[methodName](greeting, name);
+    });
+}
+
+function newObj(obj, name) {
+    obj.func = saySomething(this, "who", name);
+    return obj;
+}
+
+newObj.prototype.who = function (greeting, name) {
+    console.log(greeting + " " + (name || "everyone"));
+}
+
+var obj1 = new newObj(objHello, "zzoon");
+obj1.call();        // hello zzoon
+```
+
+---
+
+#### 5.4.2.2 함수의 캡슐화 (1/2)
+
+전역변수를 활용한 예제
+```javascript
+var buffAr = ['I am ', '', '. I live in ', '', '. I\'m ', '', ' years old.',];
+
+function getCompletedStr(name, city, age) {
+    buffAr[1] = name;
+    buffAr[3] = city;
+    buffAr[5] = age;
+
+    return buffAr.join('');
+}
+
+var str = getCompletedStr('zzoon', 'seoul', 16);
+console.log(str);   // I am zzoon. I live in seoul. I'm 16 years old.
+```
+**전역변수를 사용함에 따른 문제점**
+- 외부에 노출
+- 다른 함수에서 접근가능
+- 동일한 변수 생성으로 인한 예기치 못한 오류 발생 가능
+
+---
+
+#### 5.4.2.2 함수의 캡슐화 (2/2)
+클로저를 활용한 예제
+
+```javascript
+var getCompletedStr = (function () {
+    // 자유 변수
+    var buffAr = ['I am ', '', '. I live in ', '', '. I\'m ', '', ' years old.',];
+
+    return (function (name, city, age) {    // 클로저를 리턴
+        buffAr[1] = name;
+        buffAr[3] = city;
+        buffAr[5] = age;
+
+        return buffAr.join('');
+    });
+})();
+
+var str = getCompletedStr('zzoon', 'seoul', 16);
+console.log(str);   // I am zzoon. I live in seoul. I'm 16 years old.
+```
+
+---
+
+#### 5.4.2.3 setTimeout()에 지정되는 함수의 사용자 정의
+
+```javascript
+function callLater(obj, a, b) {
+    return (function () {   // 클로저를 리턴
+        obj["sum"] = a + b;
+        console.log(obj["sum"]);
+    });
+}
+
+var sumObj = {
+    sum : 0
+}
+
+var func = callLater(sumObj, 1, 2);
+setTimeout(func, 500);	// 3 <- 500ms 뒤에 결과 출력
+```
+
+---
+
+### 5.4.3 클로저를 활용할 때 주의사항
+#### 5.4.3.1 클로저의 프로퍼티값이 쓰기 가능하므로 그 값이 여러번 호출로 항상 변할 수 있음에 유의해야 한다
+
+```javascript
+function  outerFunc(argNum) {
+    var num = argNum;
+    return function (x) {
+        num += x;
+        console.log('num: ' + num);
+    }
+}
+
+var exam = outerFunc(40);
+exam(5);    // num: 45
+exam(-10);  // num: 35
+```
+
+---
+
+#### 5.4.3.2 하나의 클로저가 여러 함수 객체의 스코프 체인에 들어가 있는 경우도 있다
+```javascript
+function func() {
+    var x = 1;
+    // 객체 안에 클로저를 담아서 리턴
+    return {
+        func1 : function () {
+            console.log(++x);
+        },
+        func2 : function () {
+            console.log(-x);
+        }
+    };
+}
+
+var exam = func();
+exam.func1();   // 2
+exam.func2();   // -2
+```
+
+---
+
+#### 5.4.3.3 루프 안에서 클로저를 활용할 때는 주의하자
+
+```javascript
+function countSeconds(howMany) {
+    for (var i = 1; i <= howMany; i++) {
+        setTimeout(function () {    // 
+            console.log(i);
+        }, i * 1000);
+    }
+}
+
+countSeconds(3);    // 4가 3번 출력
+```
+```
+function countSeconds(howMany) {
+    for(var i = 1; i <= howMany; i++) {
+        (function (currentI) {
+            setTimeout(function () {
+                console.log(currentI);
+            }, currentI * 1000);
+        })(i);
+    }
+}
+
+countSeconds(3);	// 1초마다 순차적으로 출력
+```
